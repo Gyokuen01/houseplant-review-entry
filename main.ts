@@ -15,6 +15,9 @@ if ([...LINE].length < 1 || [...LINE].length > 199) {
 if (/^\s*$/.test(LINE) || LINE.includes("\n")) {
   throw new Error("entry line must be a single non-blank line");
 }
+if (LINE !== LINE.trim()) {
+  throw new Error("entry line must not start or end with whitespace");
+}
 
 const outDir = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
